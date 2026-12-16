@@ -92,6 +92,18 @@ In a second terminal, from the same repository root, run the collector:
 
 The collector exits after five samples. The API continues serving requests until you stop it with `Ctrl+C`.
 
+## Record a CSV
+
+To save readings for later analysis, pass an output path:
+
+```bash
+./build/system_monitor --csv recording.csv
+```
+
+This mode takes 60 samples, one per second, and writes one row per sample with the columns `sample,cpu_percent,memory_percent`. The file has 61 lines including the header. If a reading fails partway through, the collector exits and leaves a partial file.
+
+The alert rule still runs in this mode. Alert and recovery events are sent to the API as usual, so a recording made while the API is running can add rows to the database. If the API is down, the collector prints `Could not send CPU event` and keeps sampling.
+
 ## Try the API
 
 To try the event history on a quiet machine, submit a sample alert manually. The `85.0` below is a supplied test value. Each POST creates one row and returns its database ID.

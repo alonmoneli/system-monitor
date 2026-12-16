@@ -40,6 +40,7 @@ void sendCpuEvent(const char* kind, double cpuPercent) {
     if (result != CURLE_OK) {
         std::cerr << "Could not send CPU event: " << curl_easy_strerror(result) << '\n';
     } else {
+        // libcurl prints the API's JSON reply without a trailing newline.
         std::cout << '\n';
     }
 
@@ -100,7 +101,8 @@ int main(int argc, char* argv[]) {
         }
 
         const double cpuUsage = 100.0 * (totalDelta - idleDelta) / totalDelta;
-        //const double cpuUsage = (sample <= 3) ? 85.0 : 20.0; - for testing.
+        // Testing: replace the line above with this to force one alert and one recovery.
+        // const double cpuUsage = (sample <= 3) ? 85.0 : 20.0;
         previousCpu = currentCpu;
 
         MemoryStats memory;
